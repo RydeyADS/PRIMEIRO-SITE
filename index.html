@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Luz, Câmera e Sociologia</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(270deg, #4facfe, #00f2fe);
+            background-size: 400% 400%;
+            animation: bg 10s ease infinite;
+        }
+
+        @keyframes bg {
+            0% {
+                background-position: 0%
+            }
+
+            50% {
+                background-position: 100%
+            }
+
+            100% {
+                background-position: 0%
+            }
+        }
+
+        header {
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 15px;
+            text-align: center;
+
+        }
+
+        nav a {
+            color: #00f2fe;
+            margin: 10px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #01227b;
+        }
+
+        .container {
+            padding: 40px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            width: 250px;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .botao {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 15px;
+            background: #4facfe;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .botao:hover {
+            background: #00c6ff;
+            transform: scale(1.1);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: white;
+        }
+    </style>
+</head>
+
+<!--PARTE SUPERIOR DO SITE(MENU)-->
+
+<body>
+    <header>
+        <link rel="stylesheet" href="style.css">
+        <h1><img src="cinema_sociologia.png" alt="CINEMA E SOCIOLOGIA"></h1>
+
+        <nav>
+            <a href="#" onclick="mostrar('home'); return false;">Home</a>
+            <a href="#" onclick="mostrar('sobre'); return false;">Sobre</a>
+            <a href="#" onclick="mostrar('contato'); return false;">Contato</a>
+        </nav>
+    </header>
+
+    <div id="home" class="conteudo">
+        <p id="home" class="conteudo">
+        <p>
+            Bem-vindo ao nosso site! Aqui você vai descobrir como o cinema pode ser uma poderosa ferramenta pedagógica
+            no ensino de Sociologia, tornando as aulas mais interessantes, dinâmicas e conectadas com a realidade dos
+            alunos.
+
+            O uso de filmes em sala de aula vai muito além do entretenimento. Ele permite compreender temas sociais
+            importantes, como desigualdade, racismo, cultura e relações de poder, de forma mais clara e envolvente. Ao
+            assistir e analisar filmes, os estudantes desenvolvem o pensamento crítico e aprendem a relacionar teoria e
+            prática.
+        </p>
+
+        <p>O que você vai encontrar aqui? A análise Fílmica
+            nos auxilia a interpretar os filmes de forma crítica, observando personagens, conflitos, cenários e
+            mensagens
+            sociais.
+
+            Sociologia na Prática
+            Entenda conceitos sociológicos aplicados a situações reais apresentadas no cinema.
+
+            Roteiros de Análise
+            Modelos práticos para professores e alunos utilizarem durante a análise de filmes em sala de aula.
+
+            Metodologia de Ensino
+            Dicas e orientações para usar o cinema como ferramenta pedagógica de forma eficiente.
+        </p>
+    </div>
+
+    <div id="sobre" class="conteudo">
+        <p id="sobre" class="conteudo">
+        <p>Este site tem como objetivo apresentar e discutir a utilização do cinema como ferramenta pedagógica nas
+            aulas de Sociologia, destacando seu potencial para tornar o ensino mais dinâmico, acessível e atrativo para
+            os estudantes.
+
+            O uso do audiovisual em sala de aula desperta o interesse dos alunos e facilita a compreensão de conceitos
+            sociológicos, ao traduzir ideias complexas em narrativas mais próximas da realidade. Embora os filmes
+            apresentem interpretações parciais do mundo social, eles permitem analisar comportamentos, valores,
+            ideologias e diferentes contextos históricos e culturais, estimulando o pensamento crítico.
+
+            A proposta central do site é valorizar a análise fílmica como metodologia de ensino, incentivando alunos e
+            professores a irem além da simples exibição de filmes.
+        </p>
+        <p>Através da observação de elementos como personagens,
+            conflitos, temas sociais, cenários e aspectos técnicos (iluminação, som, enquadramento), é possível
+            desenvolver uma leitura mais aprofundada das obras e suas relações com a Sociologia.
+
+            Além disso, o site apresenta orientações práticas por meio de roteiros de análise fílmica, tanto para
+            professores quanto para alunos. Esses roteiros funcionam como guias que organizam a observação, promovem
+            debates e ajudam a conectar o conteúdo dos filmes com conceitos sociológicos, autores e questões sociais
+            relevantes, como desigualdade, racismo e gênero.
+
+            Ao integrar teoria e prática, o cinema se torna uma ferramenta poderosa no processo educativo, contribuindo
+            para uma aprendizagem mais significativa, participativa e reflexiva. Este espaço, portanto, busca apoiar
+            educadores e estudantes no uso consciente e crítico do cinema dentro e fora da sala de aula.
+        </p>
+    </div>
+
+
+    <div id="contato" class="conteudo">
+        <p>✉️Email: luzcâmeraesociologia@email.com</p>
+        <p>📸Instagram: @luzcâmeraesociologia</p>
+        <p>✖️ Twitter: @luzcâmeraesociologia</p>
+    </div>
+
+    <!--SCRIPT DE ESCONDER O CONTEÚDO DO MENU-->
+    <script>
+        function mostrar(id) {
+            let conteudos = document.querySelectorAll('.conteudo');
+            conteudos.forEach(c => c.style.display = 'none');
+
+            document.getElementById(id).style.display = 'block';
+        }
+    </script>
+
+    <!--CORPO DO TEXTO-->
+    <main>
+
+        <section>
+            <!--Título-->
+            <h1>A UTILIZAÇÃO DO CINEMA COMO FERRAMENTA PEDAGOGICA NAS AULAS DE SOCIOLOGIA.</h1>
+        </section><br>
+
+        <!--INTRODUÇÃO-->
+        <section>
+            <p>
+                <strong>Como tornar a sociologia mais atrativa para os alunos</strong>, destacando <em>o uso do
+                    cinema como recurso pedagógico</em>. Os filmes despertam o interesse dos estudantes, facilitam a
+                compreensão de conceitos
+                sociológicos e estimulam o pensamento crítico ao relacionar teoria e realidade.O audiovisual ajuda a
+                traduzir ideias complexas em algo mais acessível, embora os filmes não representam a realidade de
+                forma
+                completa, mas sim de maneira parcial e interpretativa. Ainda assim, o filme permite
+                analisar comportamentos, valores, ideologias e contextos sociais.
+            </p>
+            <p>
+                A análise fílmica é uma ferramenta importante no ensino, pois incentiva os alunos a interpretar
+                criticamente as obras, relacionando-as com temas como desigualdade, racismo e questões de gênero.
+                Além
+                disso, essa abordagem pode ser interdisciplinar, integrando diferentes áreas do conhecimento. O uso
+                do
+                cinema, especialmente por meio da análise fílmica, contribui para uma aprendizagem mais dinâmica e
+                eficaz na Sociologia, propondo roteiros de análise para professores e alunos.
+            </p>
+
+
+
+        </section><br>
+
+        <!--O Papel do Cinema-->
+        <section>
+            <h2>O Papel do Cinema:</h2>
+            <p>O cinema busca atingir um público amplo, que varia desde espectadores comuns até
+                aqueles com maior repertório cultural. Para alcançar esse público diverso, o cinema utiliza a emoção
+                como elemento central, pois a capacidade de sensibilizar e envolver o espectador é essencial para
+                que
+                sua proposta se concretize. Inicialmente, o espectador deve assistir ao filme de forma espontânea,
+                permitindo-se sentir e se
+                envolver emocionalmente, sem recorrer imediatamente a análises teóricas. No entanto, em um segundo
+                momento, a Sociologia entra como ferramenta fundamental para aprofundar a compreensão da obra,
+                possibilitando identificar elementos que passam despercebidos em uma primeira visualização. Essa
+                análise
+                sociológica, apesar de exigir conhecimentos teóricos e metodológicos, pode ser aplicada a qualquer
+                filme.</p>
+
+            <p>Um aspecto essencial da análise fílmica é a compreensão da <em>temporalidade e espacialidade</em>, já
+                que
+                o cinema
+                constrói suas próprias representações de tempo (passado, presente e futuro) e espaço (reais ou
+                fictícios). Contextualizar esses elementos permite ao espectador desenvolver uma visão mais crítica,
+                identificando referências históricas e sociais presentes na narrativa.
+
+                Do ponto de vista metodológico, analisar um filme exige uma observação detalhada de seus elementos
+                técnicos, como iluminação, som e cenário. Não basta assistir apenas uma vez; é necessário rever o
+                filme
+                com um olhar mais atento e analítico, o que possibilita descobrir novos significados e enriquecer a
+                experiência. Esse processo, embora mais exigente, amplia a percepção e o entendimento da obra.</p>
+
+            <p>Assistir a um filme também é uma experiência única, diferente de ler um livro ou ouvir música, pois
+                exige
+                atenção contínua devido à sua sequência temporal fixa. Qualquer distração pode comprometer a
+                compreensão
+                da narrativa.
+
+                Ao se utilizar a decupagem(técnica que divide o filme em cenas) facilitando a sua
+                análise filmica; permitindo relacionar cada cena com conceitos sociológicos. A análise fílmica pode
+                assumir diferentes abordagens, não se limitando ao aspecto técnico, mas incluindo
+                interpretações pessoais e críticas.</p>
+
+        </section><br>
+
+        <!--Elementos da Análise Fílmica-->
+        <section>
+            <h2>Elementos da Análise Fílmica:</h2>
+            <h3> Roteiro:</h3>
+            <p>
+                o roteiro é um guia de análise criado para ajudar professores e alunos a estudar um filme de forma
+                organizada.Ele funciona como um conjunto de perguntas, etapas ou orientações que direcionam o olhar
+                do
+                estudante
+                durante a análise fílmica. Em vez de assistir ao filme de forma passiva, o aluno passa a observar
+                aspectos importante
+            </p>
+
+            <h3> Personagens:</h3>
+            <p>
+                Os personagens são elementos centrais na análise fílmica, pois são responsáveis por conduzir a
+                narrativa
+                e estabelecer a conexão emocional com o público. Através de suas ações, diálogos e decisões, eles
+                dão
+                vida à história e tornam possível a compreensão dos temas abordados no filme.
+            </p>
+
+            <h3> Conflitos:</h3>
+            <p>
+                conflitos são as tensões, problemas ou situações de oposição que aparecem na sociedade e que podem
+                ser
+                representados nos filmes.Esses conflitos mostram choques entre pessoas, grupos ou ideias, e ajudam a
+                entender melhor a realidade
+                social.
+            </p>
+
+            <h3> Temas sociais:</h3>
+            <p>
+                temas sociais são os assuntos relacionados à vida em sociedade que aparecem nos filmes e podem ser
+                analisados pela Sociologia.São questões importantes que ajudam a entender como as pessoas vivem, se
+                relacionam e enfrentam
+                problemas no mundo real.
+            </p>
+
+            <h3> Cenário:</h3>
+            <p>
+                cenário é o ambiente onde a história do filme acontece.Ele inclui:o lugar (cidade, fábrica, escola,
+                casa, etc.)
+                a época (passado, presente, futuro)
+                o contexto social e cultural (como é a sociedade mostrada) O cenário é importante porque ajuda a
+                entender
+                melhor os temas sociais e os conflitos do filme. Por
+                exemplo, um cenário em uma fábrica pode mostrar questões de trabalho e exploração.
+            </p>
+
+        </section><br>
+
+        <!--METODOLOGIA-->
+        <section>
+
+            <h2>Metodologia:</h2>
+            <h3>Rever o Filme:</h3>
+            <p>
+                Rever o filme significa assistir ao filme novamente com mais atenção e senso
+                crítico. Na primeira vez, o aluno entende a história de forma geral. Ao rever, ele passa a observar
+                melhor:detalhes dos personagens,cenas importantes, temas sociais e conflitos, mensagens e críticas
+                do
+                filme e
+                elementos que passaram despercebidos antes. Esse processo é importante na análise fílmica, porque
+                permite uma compreensão mais profunda e ajuda a
+                relacionar o filme com os conceitos da Sociologia.
+            </p>
+
+            <h3> Observar Detalhes Técnicos:</h3>
+            <p>A observação dos detalhes técnicos é uma etapa fundamental na análise fílmica, pois permite
+                compreender
+                como o filme constrói seus significados para além da história. Elementos como iluminação, cenários,
+                trilha sonora, enquadramentos e edição influenciam diretamente a forma como o espectador percebe e
+                interpreta a narrativa.
+
+                A iluminação, por exemplo, pode transmitir emoções e destacar aspectos importantes da cena; o
+                cenário
+                ajuda a construir o contexto e a ambientação; enquanto o som e a trilha sonora intensificam
+                sentimentos
+                e criam atmosferas específicas. Já os enquadramentos e movimentos de câmera direcionam o olhar do
+                público e reforçam a intenção do diretor.
+
+                Esses elementos muitas vezes passam despercebidos em uma primeira exibição, por isso é importante
+                rever
+                o filme com um olhar mais atento e analítico. Ao observar esses detalhes, o espectador desenvolve
+                uma
+                compreensão mais profunda da obra, percebendo como aspectos técnicos contribuem para a construção de
+                sentidos e para a transmissão de mensagens sociais, culturais e emocionais.
+            </p>
+
+            <h3>Utilizar a Decupagem:</h3>
+            <p>
+                A decupagem significa analisar o filme dividindo-o em partes menores (cenas ou sequências) para
+                estudar melhor cada detalhe.
+
+                A decupagem permite observar com mais atenção:
+
+                cada cena separadamente,
+                os diálogos,
+                os gestos e ações dos personagens,
+                elementos visuais (cenário, enquadramento, iluminação) e
+                mensagens e significados presentes em cada momento.
+
+                Isso ajuda o aluno a fazer uma análise mais profunda, percebendo coisas que poderiam passar
+                despercebidas ao assistir o filme inteiro de uma vez.
+            </p>
+
+        </section><br>
+
+        <!--ROTEIROS DA ANÁLISE FILMICA-->
+        <section>
+            <h2>Roteiros da Análise Filmica: Professor x Aluno.</h2>
+            <p>O intuito da análise fílmica é agregar algo no cotidiano das aulas. O
+                filme tem o objetivo de servir para o professor como uma ferramenta de auxílio para que o aluno se
+                interesse pelo conteúdo e dessa forma, o docente consiga reter a atenção do estudante. Possibilita a
+                compreensão de conceitos e um olhar crítico sobre o filme e os assuntos abordados na
+                disciplina.<strong>O modelo de roteiro de análise fílmica é voltado para o ambiente escolar, ele se
+                    divide em duas
+                    partes:</strong>Informativa:inclui dados técnicos, tema, sinopse e personagens;
+                Interpretativa: aborda temas sociais, representatividade, conceitos sociológicos, críticas e
+                reflexões pessoais.
+            </p>
+
+            <p>Ao se utilizar a análise fílmica e cinema em sala de aula, foi possível a produção do roteiro de
+                análise fílmica para o professor e aluno, como uma ferramenta de assistência ao filme dentro da sala
+                de
+                aula. A análise fílmica é algo para adicionar no cotidiano das aulas. O
+                filme nesse contexto de utilização,tem como objetivo do professor de servir como uma ferramenta de
+                auxílio para que o aluno se
+                interesse pelo conteúdo e dessa forma, o docente consiga reter a atenção do estudante. Possibilita a
+                compreensão de conceitos e um olhar crítico sobre o filme e os assuntos abordados na disciplina.
+            </p>
+
+
+            <h3>Roteiro da Análise Filmica do Professor:</h3>
+            <p>O roteiro de análise fílmica para o professor não é algo fixo e imutável, pelo contrário, ele deve
+                ser
+                mudado e alterado para o benefício do professor, da aula e do aluno, principalmente. É uma espécie
+                de
+                guia das observações que o professor deve fazer sobre o filme e suas relações com os conteúdos. Pode
+                e
+                deve ser modificado da forma que o professor ache mais adequado à sua realidade prática, e
+                facilitando
+                sua utilização. Os roteiros direcionados ao professor e aluno (quadro 1 e quadro 2, respectivamente)
+                podem ser utilizados tanto em aulas regulares como em projetos de extensão, cineclubes, entre outras
+                atividades realizadas na escola.
+                Os dois roteiros serão o caminho para um debate utilizando o filme, e o relacionando de forma
+                objetiva
+                com o tema da aula. Também vão manter o debate sempre focado e com o objetivo do professor e aluno
+                anotar as partes chaves do filme e não se perder no que deve ser observado dentro da trama,
+                utilizando a
+                retirada de cenas dos filmes se possível; E qual a interpretação que ele faz da imagem e em que se
+                relaciona com a Sociologia. Dessa forma o aluno não se perder na explicação e na indicação da cena
+                que
+                ele queira abordar.
+            </p>
+            <table border="3">
+                <tr>
+                    <td>ANTES DO ASSISTIR</td>
+                    <td>É importante que o professor possa comentar antes com os alunos a sinopse dos filmes e
+                        possíveis
+                        temáticas dentro do filme.</td>
+
+                </tr>
+
+                <tr>
+                    <td>INFORMAÇÕES GERAIS DO FILME</td>
+                    <td>Ano, país, direção, prêmios.</td>
+                </tr>
+
+                <tr>
+                    <td>ASPECTOS TÉCNICOS RELEVANTES PARA O TEMA ABORDADO</td>
+                    <td>Iluminação, cenografia, enquadramento, sons/trilha sonora.</td>
+                </tr>
+
+                <tr>
+                    <td>SINOPSE E PERSONAGENS</td>
+                    <td>Qual a história? Quem são os personagens principais? Como os personagens são representados?
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>CONFLITOS E TEMAS SOCIAIS</td>
+                    <td>Que conflitos sociais ou pessoais são apresentados? Quais questões sociais (ex:
+                        desigualdade,
+                        preconceito) são abordadas?</td>
+                </tr>
+
+                <tr>
+                    <td>CONTEXTO HISTÓRICO</td>
+                    <td>Em que época e lugar a história se passa? Isso influencia a narrativa?</td>
+                </tr>
+
+                <tr>
+                    <td>REPRESENTATIVIDADE</td>
+                    <td>Como diferentes grupos, considerando raça, gênero, classe, são representados?</td>
+                </tr>
+
+                <tr>
+                    <td>CENAS E DIÁLOGOS</td>
+                    <td>Abordar cenas ou diálogos que mais chamaram sua atenção e como isso lhe fez pensar em alguma
+                        temática sociológica.</td>
+                </tr>
+
+                <tr>
+                    <td>CONCEITOS SOCIOLÓGICOS</td>
+                    <td>Relação entre o filme e os conteúdos sociológicos aprendidos ou apresentados na aula.
+                        Pontuar
+                        não só temas, mas autores, conceitos e possíveis discussões.</td>
+                </tr>
+
+                <tr>
+                    <td>CRÍTICAS, OBSERVAÇÕES E CONCLUSÃO PESSOAL</td>
+                    <td>O que esse filme traz que você concorde ou discorde.
+                        O que você aprendeu com o filme sobre a sociedade e a sociologia.</td>
+                </tr>
+
+                <tr>
+                    <td>HORA DO DEBATE</td>
+                    <td>Aqui será uma conversa mais leve, debates sobre o filme, as leituras sociológicas que podem
+                        ser
+                        feitas, os autores que podem ser vinculados na ideia do filme. A hora do debate será feita
+                        ao
+                        final, onde o aluno com sua tabela já produzida pode falar e discutir sobre o filme.</td>
+                </tr>
+
+            </table>
+
+            <h3>Roteiro da Análise Filmica do Aluno:</h3>
+            <p>Já o roteiro para o aluno tem como objetivo auxiliá-lo nas suas observações, os pontos cruciais do
+                filme.
+                Trazer para o debate, observações que ele fez do filme com perspectiva de agregar com a aula, onde
+                ele
+                não é somente ouvinte ou um assistente passivo do filme, mas um assistente ativo, sendo um agente
+                fundamental dentro dessa dinâmica.
+                Nesse contexto, o aluno também é de certa forma um crítico, um assistente de ação, e não somente o
+                que
+                sofre a ação. O filme não é voltado para o aluno somente ver, mas é para o assistir. O filme não
+                deve
+                ter a proposta de ser um mero passatempo, ou um tapa buraco de uma aula ou uma forma da aula correr
+                mais
+                rápido. Por isso torna o aluno um agente fundamental, que observa e interpreta o filme e suas
+                mensagens,
+                e em sua compreensão tentar buscar desenvolver uma ideia crítica e baseada nas suas percepções do
+                audiovisual.
+                O roteiro do aluno deve ser desenvolvido de forma prática e acessível. O professor deve observar a
+                carga
+                cultural, e fílmica do aluno, e pensar maneiras para a facilitação da interpretação do aluno ao
+                assistir
+                determinada obra, as ideias abordadas no filme e se a tabela está de acordo com o que se pode exigir
+                do
+                aluno, visando uma acessibilidade ao aluno, tendo em vista que nem todo aluno pensa de forma igual
+                ou
+                tem condições de observar o filme da maneira tradicional, visando as particularidades de cada
+                estudante.
+                Dessa forma o aluno não é somente o receptor mas também o agente da análise fílmica, pois aqui ele
+                deve
+                mostrar suas próprias conclusões do filme e as correlações que ele vai ligar com os conteúdos da
+                aula,
+                dessa forma cada estudante irá trazer sua contribuição para a aula.</p>
+            <table border="3">
+                <tr>
+                    <td>INFORMAÇÕES GERAIS DO FILME</td>
+                    <td>Ano, país, direção, prêmios.</td>
+                </tr>
+
+                <td>SINOPSE E PERSONAGENS</td>
+                <td>Qual a história? Quem são os personagens principais? Como os personagens são representados?</td>
+                </tr>
+
+                <tr>
+                    <td>CONFLITOS E TEMAS SOCIAIS</td>
+                    <td>Que conflitos sociais ou pessoais são apresentados? Quais questões sociais (ex:
+                        desigualdade,
+                        preconceito) são abordadas?</td>
+                </tr>
+
+                <tr>
+                    <td>CONTEXTO HISTÓRICO</td>
+                    <td>Em que época e lugar a história se passa? Isso influencia a narrativa?</td>
+                </tr>
+
+                <tr>
+                    <td>REPRESENTATIVIDADE</td>
+                    <td>Como diferentes grupos, considerando raça, gênero, classe, são representados?</td>
+                </tr>
+
+                <tr>
+                    <td>CENAS E DIÁLOGOS</td>
+                    <td>Abordar cenas ou diálogos que mais chamaram sua atenção e como isso lhe fez pensar em alguma
+                        temática sociológica.</td>
+                </tr>
+
+                <tr>
+                    <td>CONCEITOS SOCIOLÓGICOS</td>
+                    <td>Relação entre o filme e os conteúdos sociológicos aprendidos ou apresentados na aula.
+                        Pontuar
+                        não só temas, mas autores, conceitos e possíveis discussões.</td>
+                </tr>
+
+                <tr>
+                    <td>CRÍTICAS, OBSERVAÇÕES E CONCLUSÃO PESSOAL</td>
+                    <td>O que esse filme traz que você concorde ou discorde.
+                        O que você aprendeu com o filme sobre a sociedade e a sociologia.</td>
+                </tr>
+
+                <tr>
+                    <td>HORA DO DEBATE</td>
+                    <td>Aqui será uma conversa mais leve, debates sobre o filme, as leituras sociológicas que podem
+                        ser
+                        feitas, os autores que podem ser vinculados na ideia do filme. A hora do debate será feita
+                        ao
+                        final, onde o aluno com sua tabela já produzida pode falar e discutir sobre o filme.</td>
+                </tr>
+
+            </table>
+        </section><br>
+
+        <!--CONCLUSÃO-->
+        <section>
+
+            <h2>Conclusão:</h2>
+            <p>O cinema é uma importante forma de comunicação de massa, capaz de alcançar diferentes
+                públicos e provocar emoções e imersão. O processo de análise fílmica deve começar de forma
+                espontânea,
+                permitindo que o espectador vivencie o filme sem interferências teóricas. Somente após esse primeiro
+                contato é que a análise sociológica deve ser aplicada, possibilitando uma compreensão mais profunda
+                dos
+                aspectos sociais, históricos e ideológicos presentes na narrativa.
+
+                A análise fílmica envolve a observação de elementos como temporalidade e espacialidade, considerando
+                como o tempo e o espaço são construídos no filme. Além disso, exige atenção aos aspectos técnicos,
+                como
+                iluminação, cenários e sons, contribuindo para o desenvolvimento de um olhar crítico e reflexivo.
+            </p>
+
+            <p>No contexto educacional, o cinema funciona como uma ferramenta pedagógica que facilita a compreensão
+                de
+                conteúdos teóricos, tornando as aulas mais dinâmicas e acessíveis. No entanto, sua utilização nas
+                escolas enfrenta desafios, como a falta de infraestrutura, problemas na comunicação entre professor,
+                aluno e filme, e a formação inadequada de alguns docentes, o que dificulta a integração entre o
+                audiovisual e o conteúdo curricular.
+
+                É importante o incentivo a pesquisas e projetos envolvendo cinema nas escolas;
+                Como a produção de curtas e documentários, promovendo a criatividade e o aprendizado. Por fim, o
+                diferencial do trabalho está na proposta de um roteiro de análise fílmica, que serve como
+                ferramenta de apoio ao professor, facilitando o uso do cinema em sala de aula mesmo sem a
+                necessidade de
+                especialização na área.
+            </p>
+
+        </section><br>
+
+        <!--FOMULÁRIO DE FEEDBACK-->
+        <section>
+            <h2>
+                Nos dê o seu Feedback
+            </h2>
+            <form>
+                <fieldset>
+                    <legend>Informações de Contato</legend>
+                    <label for="nome">Nome:</label>
+                    <input type="text" id="nome" name="nome"><br>
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email"><br>
+                    <label for="comentarios">Comentarios:</label><br>
+                    <textarea id="comentarios" name="comentarios" rows="4" cols="50"
+                        placeholder="digite seu comentário aqui..."></textarea><br>
+                    <button onclick="alert (`FEEDBACK ENVIADO`)">Enviar o Feedback</button>
+                </fieldset>
+            </form>
+
+        </section>
+
+    </main>
+
+    <!--RODAPE DA PÁGINA-->
+    <footer>
+        <p class="paragrafo-footer">&copy; Luz, Câmera e Sociologia 2026 - Todos os direitos reservados.</p>
+        <p class="paragrafo-footer">Para mais leituras
+            <a href="https://www.google.com/search?q=sociologia+e+cinema&rlz=1C1VDKB_enBR1150BR1150&oq=sociologia+e+cinema&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIICAEQABgWGB4yCAgCEAAYFhgeMggIAxAAGBYYHjIKCAQQABiABBiiBDIGCAUQRRg80gEJNjA1M2owajE1qAIIsAIB8QVlz6VhIsCMMfEFZc-lYSLAjDE&sourceid=chrome&ie=UTF-8"
+                target="_blank">
+                clique aqui
+            </a>
+        </p>
+    </footer>
+
+</body>
+
+</html>
